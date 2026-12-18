@@ -1,0 +1,6 @@
+{
+  "name": "آتلیه سه‌بعدی پارسا | Parsa 3D Studio",
+  "description": "نرم‌افزار حرفه‌ای طراحی و مدل‌سازی سه‌بعدی تحت وب با Three.js و ذخیره‌سازی دائمی پروژه‌ها در IndexedDB",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

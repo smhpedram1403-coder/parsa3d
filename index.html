@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>آتلیه سه‌بعدی پارسا — طراحی و مدل‌سازی سه‌بعدی</title>
+    <meta name="description" content="محیط حرفه‌ای طراحی و مدل‌سازی سه‌بعدی تحت وب با پشتیبانی از ساخت اشکال، متریال‌های PBR، نورپردازی، خروجی GLB/GLTF/OBJ و ذخیره دائمی در مرورگر." />
+    <meta property="og:title" content="آتلیه سه‌بعدی پارسا — طراحی و مدل‌سازی سه‌بعدی" />
+    <meta property="og:description" content="محیط حرفه‌ای طراحی و مدل‌سازی سه‌بعدی تحت وب با پشتیبانی از ساخت اشکال، متریال‌های PBR، نورپردازی، خروجی GLB/GLTF/OBJ و ذخیره دائمی در مرورگر." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Top Bar (Clean 3-zone header) -->
+      <header class="topbar">
+        <div class="topbar-brand">
+          <svg class="brand-logo" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M14 2L25 8.5V19.5L14 26L3 19.5V8.5L14 2Z" stroke="url(#brandGrad)" stroke-width="2" fill="rgba(59,130,246,0.14)" />
+            <path d="M14 2V14M14 14L25 8.5M14 14L3 8.5M14 14V26" stroke="url(#brandGrad)" stroke-width="1.6" />
+            <defs>
+              <linearGradient id="brandGrad" x1="3" y1="2" x2="25" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#60A5FA" />
+                <stop offset="1" stop-color="#A78BFA" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="brand-title" data-i18n="appTitle">آتلیه سه‌بعدی پارسا</span>
+        </div>
+
+        <nav class="topbar-nav" aria-label="Primary Navigation">
+          <button type="button" class="nav-link active" id="navStudioBtn" data-view="studio" data-i18n="navStudio">استودیو طراحی</button>
+          <button type="button" class="nav-link" id="navProjectsBtn" data-view="projects" data-i18n="navProjects">پروژه‌های من</button>
+          <button type="button" class="nav-link" id="btnNewProject" data-i18n="newProject">پروژه جدید</button>
+          <button type="button" class="nav-link" id="btnImportTrigger" data-i18n="importModel">وارد کردن فایل</button>
+          <button type="button" class="nav-link" id="btnExportModal" data-i18n="exportMenu">خروجی و تصویر</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button type="button" class="lang-btn" id="btnToggleLang" title="Switch Language / تغییر زبان">EN</button>
+          <button type="button" class="primary-save-btn" id="btnSaveProject" data-i18n="saveProject">ذخیره پروژه</button>
+        </div>
+      </header>
+
+      <!-- Main Studio Workspace View -->
+      <main id="studioView" class="studio-layout">
+        <!-- Mobile Panel Toggles -->
+        <div class="mobile-bar">
+          <button type="button" class="mobile-toggle-btn" id="btnMobileTools" data-i18n="toolsPanel">ابزارها</button>
+          <div class="mobile-project-title" id="mobileProjectName">پروژه بدون نام</div>
+          <button type="button" class="mobile-toggle-btn" id="btnMobileInspector" data-i18n="inspectorPanel">تنظیمات</button>
+        </div>
+
+        <!-- Left Modeling Toolbar -->
+        <aside id="leftToolbar" class="sidebar sidebar-left" aria-label="Modeling Tools">
+          <div class="sidebar-header">
+            <h2 class="sidebar-heading" data-i18n="modelingTools">ابزارهای مدل‌سازی</h2>
+            <button type="button" class="icon-close-btn mobile-only" id="closeLeftSidebar" aria-label="Close">×</button>
+          </div>
+
+          <div class="sidebar-scroll">
+            <!-- Shape Creation Tools -->
+            <section class="tool-section">
+              <h3 class="section-label" data-i18n="createShapes">ایجاد شکل سه‌بعدی</h3>
+              <div class="shape-grid">
+                <button type="button" class="tool-tile" data-add-shape="cube">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+                  <span data-i18n="shapeCube">مکعب</span>
+                </button>
+                <button type="button" class="tool-tile" data-add-shape="sphere">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/><path d="M12 3a12 12 0 0 1 0 18"/></svg>
+                  <span data-i18n="shapeSphere">کره</span>
+                </button>
+                <button type="button" class="tool-tile" data-add-shape="cylinder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/></svg>
+                  <span data-i18n="shapeCylinder">استوانه</span>
+                </button>
+                <button type="button" class="tool-tile" data-add-shape="cone">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3L5 18c0 1.66 3.13 3 7 3s7-1.34 7-3L12 3z"/><ellipse cx="12" cy="18" rx="7" ry="2.5"/></svg>
+                  <span data-i18n="shapeCone">مخروط</span>
+                </button>
+                <button type="button" class="tool-tile" data-add-shape="plane">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 15l8-6 8 6-8 5-8-5z"/></svg>
+                  <span data-i18n="shapePlane">صفحه</span>
+                </button>
+                <button type="button" class="tool-tile" data-add-shape="torus">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></svg>
+                  <span data-i18n="shapeTorus">حلقه</span>
+                </button>
+                <button type="button" class="tool-tile" data-add-shape="pyramid">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3L4 17l8 4 8-4L12 3z"/><path d="M12 3v18"/></svg>
+                  <span data-i18n="shapePyramid">هرم</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- Edit & Transform Tools -->
+            <section class="tool-section">
+              <h3 class="section-label" data-i18n="editTools">ابزارهای ویرایش</h3>
+              <div class="edit-grid">
+                <button type="button" class="tool-btn active" id="toolSelect" data-mode="select">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3l14 9-7 1.5L9 20 5 3z"/></svg>
+                  <span data-i18n="modeSelect">انتخاب</span>
+                </button>
+                <button type="button" class="tool-btn" id="toolMove" data-mode="translate">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M2 12h20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M2 12l3-3M2 12l3 3M22 12l-3-3M22 12l-3 3"/></svg>
+                  <span data-i18n="modeMove">جابه‌جایی</span>
+                </button>
+                <button type="button" class="tool-btn" id="toolRotate" data-mode="rotate">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+                  <span data-i18n="modeRotate">چرخش</span>
+                </button>
+                <button type="button" class="tool-btn" id="toolScale" data-mode="scale">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                  <span data-i18n="modeScale">مقیاس</span>
+                </button>
+                <button type="button" class="tool-btn" id="toolDuplicate">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span data-i18n="actionDuplicate">تکثیر</span>
+                </button>
+                <button type="button" class="tool-btn danger-btn" id="toolDelete">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+                  <span data-i18n="actionDelete">حذف</span>
+                </button>
+              </div>
+              <div class="inline-actions-row">
+                <button type="button" class="sub-btn" id="btnMultiSelectMode" data-i18n="multiSelect">انتخاب چندتایی</button>
+                <button type="button" class="sub-btn" id="btnGroupObjects" data-i18n="groupSelected">گروه‌بندی</button>
+                <button type="button" class="sub-btn" id="btnUngroupObjects" data-i18n="ungroupSelected">لغو گروه</button>
+              </div>
+            </section>
+
+            <!-- Lighting & Environment Tools -->
+            <section class="tool-section">
+              <h3 class="section-label" data-i18n="lightingEnv">نورپردازی و محیط</h3>
+
+              <div class="control-row">
+                <label for="envBgColor" data-i18n="bgColor">رنگ پس‌زمینه</label>
+                <input type="color" id="envBgColor" value="#0f1526" class="color-input" />
+              </div>
+
+              <div class="control-row">
+                <label for="ambientIntensity" data-i18n="ambientLight">نور محیط</label>
+                <div class="range-wrap">
+                  <input type="range" id="ambientIntensity" min="0" max="3" step="0.05" value="0.7" />
+                  <span class="num-val" id="ambientVal">0.70</span>
+                </div>
+              </div>
+
+              <div class="control-row">
+                <label for="keyLightIntensity" data-i18n="keyLight">نور اصلی</label>
+                <div class="range-wrap">
+                  <input type="range" id="keyLightIntensity" min="0" max="5" step="0.1" value="1.8" />
+                  <span class="num-val" id="keyLightVal">1.8</span>
+                </div>
+              </div>
+
+              <div class="control-row">
+                <label for="keyLightAngle" data-i18n="lightAngle">زاویه نور</label>
+                <div class="range-wrap">
+                  <input type="range" id="keyLightAngle" min="0" max="360" step="1" value="45" />
+                  <span class="num-val" id="keyLightAngleVal">45°</span>
+                </div>
+              </div>
+
+              <div class="inline-actions-row">
+                <button type="button" class="sub-btn" id="btnAddPointLight" data-i18n="addPointLight">+ نور نقطه‌ای</button>
+                <button type="button" class="sub-btn" id="btnAddDirLight" data-i18n="addDirLight">+ نور جهت‌دار</button>
+              </div>
+            </section>
+
+            <!-- Viewport Display Helpers -->
+            <section class="tool-section">
+              <h3 class="section-label" data-i18n="viewportHelpers">راهنماهای فضا</h3>
+              <div class="toggle-grid">
+                <button type="button" class="sub-btn active" id="btnToggleGrid" data-i18n="toggleGrid">شبکه مختصات</button>
+                <button type="button" class="sub-btn active" id="btnToggleAxes" data-i18n="toggleAxes">محورهای XYZ</button>
+                <button type="button" class="sub-btn active" id="btnToggleLightHelpers" data-i18n="toggleLightHelpers">نمایش نورها</button>
+              </div>
+            </section>
+          </div>
+        </aside>
+
+        <!-- Center 3D Viewport -->
+        <section class="viewport-area" aria-label="3D Design Viewport">
+          <!-- Top Viewport Bar: Project name, Undo/Redo, Camera Presets -->
+          <div class="viewport-hud-top">
+            <div class="project-meta-group">
+              <input type="text" id="projectNameInput" class="project-name-input" value="پروژه سه‌بعدی جدید" aria-label="Project Name" />
+              <span class="save-state-text" id="saveStateLabel" data-i18n="savedLocally">ذخیره خودکار فعال</span>
+            </div>
+
+            <div class="history-controls">
+              <button type="button" class="hud-btn" id="btnUndo" title="Undo (Ctrl+Z)" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+                <span data-i18n="undo">بازگشت</span>
+              </button>
+              <button type="button" class="hud-btn" id="btnRedo" title="Redo (Ctrl+Y)" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
+                <span data-i18n="redo">تکرار</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dedicated WebGL Mount Container -->
+          <div id="canvasContainer" class="canvas-mount"></div>
+
+          <!-- WebGL Context Fallback -->
+          <div id="webglFallback" class="webgl-fallback hidden">
+            <p data-i18n="webglError">مرورگر شما از WebGL پشتیبانی نمی‌کند یا زمینه گرافیکی متوقف شده است.</p>
+          </div>
+
+          <!-- Bottom Camera & Axes Bar -->
+          <div class="viewport-hud-bottom">
+            <div class="camera-presets" role="group" aria-label="Camera Presets">
+              <button type="button" class="cam-btn" data-cam="perspective" data-i18n="camPerspective">سه‌بعدی</button>
+              <button type="button" class="cam-btn" data-cam="front" data-i18n="camFront">رو‌به‌رو</button>
+              <button type="button" class="cam-btn" data-cam="top" data-i18n="camTop">بالا</button>
+              <button type="button" class="cam-btn" data-cam="right" data-i18n="camRight">راست</button>
+              <button type="button" class="cam-btn" data-cam="left" data-i18n="camLeft">چپ</button>
+              <button type="button" class="cam-btn" id="btnZoomIn" title="Zoom In">+</button>
+              <button type="button" class="cam-btn" id="btnZoomOut" title="Zoom Out">−</button>
+              <button type="button" class="cam-btn" id="btnFocusSelected" data-i18n="camFocus">تمرکز</button>
+            </div>
+            <div class="axes-legend" aria-hidden="true">
+              <span class="axis-tag axis-x">X</span>
+              <span class="axis-tag axis-y">Y</span>
+              <span class="axis-tag axis-z">Z</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Object Inspector & Outliner Panel -->
+        <aside id="rightInspector" class="sidebar sidebar-right" aria-label="Object Settings & Hierarchy">
+          <div class="sidebar-header">
+            <h2 class="sidebar-heading" data-i18n="inspectorHeading">پنل تنظیمات و اشیا</h2>
+            <button type="button" class="icon-close-btn mobile-only" id="closeRightSidebar" aria-label="Close">×</button>
+          </div>
+
+          <div class="sidebar-scroll">
+            <!-- Scene Outliner -->
+            <section class="tool-section">
+              <div class="section-header-row">
+                <h3 class="section-label" data-i18n="sceneObjects">فهرست اشیای صحنه</h3>
+                <span class="count-text" id="objectCountText">0</span>
+              </div>
+              <ul id="sceneOutliner" class="outliner-list"></ul>
+            </section>
+
+            <!-- Empty Selection State -->
+            <div id="inspectorEmpty" class="inspector-empty">
+              <p data-i18n="selectObjectHint">یک شیء یا نور را در محیط سه‌بعدی یا فهرست بالا انتخاب کنید تا تنظیمات آن نمایش داده شود.</p>
+            </div>
+
+            <!-- Multi-Selection Summary -->
+            <div id="inspectorMulti" class="inspector-multi hidden">
+              <p class="multi-summary-text" id="multiCountLabel"></p>
+              <div class="inline-actions-row">
+                <button type="button" class="sub-btn" id="btnMultiGroup" data-i18n="groupSelected">گروه‌بندی</button>
+                <button type="button" class="sub-btn" id="btnMultiDuplicate" data-i18n="actionDuplicate">تکثیر</button>
+                <button type="button" class="sub-btn danger-btn" id="btnMultiDelete" data-i18n="actionDelete">حذف</button>
+              </div>
+            </div>
+
+            <!-- Single Object / Group / Light Properties -->
+            <div id="inspectorDetails" class="inspector-details hidden">
+              <!-- Name & Quick Flags -->
+              <section class="tool-section">
+                <label class="field-label" for="propName" data-i18n="objectName">نام شیء</label>
+                <div class="name-row">
+                  <input type="text" id="propName" class="text-input" />
+                  <button type="button" class="mini-icon-btn" id="btnPropVisible" title="Toggle Visibility"></button>
+                  <button type="button" class="mini-icon-btn" id="btnPropLock" title="Toggle Lock"></button>
+                </div>
+              </section>
+
+              <!-- Position X, Y, Z -->
+              <section class="tool-section">
+                <h3 class="section-label" data-i18n="positionLabel">موقعیت (Position)</h3>
+                <div class="vec3-grid">
+                  <label class="vec-field">
+                    <span class="vec-axis axis-x">X</span>
+                    <input type="number" id="posX" step="0.1" class="num-input" />
+                  </label>
+                  <label class="vec-field">
+                    <span class="vec-axis axis-y">Y</span>
+                    <input type="number" id="posY" step="0.1" class="num-input" />
+                  </label>
+                  <label class="vec-field">
+                    <span class="vec-axis axis-z">Z</span>
+                    <input type="number" id="posZ" step="0.1" class="num-input" />
+                  </label>
+                </div>
+              </section>
+
+              <!-- Rotation X, Y, Z -->
+              <section class="tool-section" id="rotationSection">
+                <h3 class="section-label" data-i18n="rotationLabel">زاویه چرخش (درجه)</h3>
+                <div class="vec3-grid">
+                  <label class="vec-field">
+                    <span class="vec-axis axis-x">X</span>
+                    <input type="number" id="rotX" step="1" class="num-input" />
+                  </label>
+                  <label class="vec-field">
+                    <span class="vec-axis axis-y">Y</span>
+                    <input type="number" id="rotY" step="1" class="num-input" />
+                  </label>
+                  <label class="vec-field">
+                    <span class="vec-axis axis-z">Z</span>
+                    <input type="number" id="rotZ" step="1" class="num-input" />
+                  </label>
+                </div>
+              </section>
+
+              <!-- Scale X, Y, Z -->
+              <section class="tool-section" id="scaleSection">
+                <h3 class="section-label" data-i18n="scaleLabel">اندازه / مقیاس (Scale)</h3>
+                <div class="vec3-grid">
+                  <label class="vec-field">
+                    <span class="vec-axis axis-x">X</span>
+                    <input type="number" id="scaleX" step="0.1" min="0.05" class="num-input" />
+                  </label>
+                  <label class="vec-field">
+                    <span class="vec-axis axis-y">Y</span>
+                    <input type="number" id="scaleY" step="0.1" min="0.05" class="num-input" />
+                  </label>
+                  <label class="vec-field">
+                    <span class="vec-axis axis-z">Z</span>
+                    <input type="number" id="scaleZ" step="0.1" min="0.05" class="num-input" />
+                  </label>
+                </div>
+              </section>
+
+              <!-- Material & Appearance (for Meshes & Groups) -->
+              <section class="tool-section" id="materialSection">
+                <h3 class="section-label" data-i18n="appearanceMaterial">ظاهر و متریال</h3>
+
+                <div class="control-row">
+                  <label for="propColor" data-i18n="objectColor">رنگ شیء</label>
+                  <input type="color" id="propColor" class="color-input" />
+                </div>
+
+                <div class="control-row">
+                  <label for="propMaterialType" data-i18n="materialType">نوع متریال</label>
+                  <select id="propMaterialType" class="select-input">
+                    <option value="standard" data-i18n="matStandard">استاندارد (PBR)</option>
+                    <option value="metallic" data-i18n="matMetallic">فلزی براق</option>
+                    <option value="glass" data-i18n="matGlass">شیشه‌ای</option>
+                    <option value="plastic" data-i18n="matPlastic">پلاستیک براق</option>
+                    <option value="matte" data-i18n="matMatte">مات</option>
+                    <option value="toon" data-i18n="matToon">کارتونی</option>
+                  </select>
+                </div>
+
+                <div class="control-row">
+                  <label for="propOpacity" data-i18n="opacityLabel">شفافیت (Opacity)</label>
+                  <div class="range-wrap">
+                    <input type="range" id="propOpacity" min="0.05" max="1" step="0.01" value="1" />
+                    <span class="num-val" id="propOpacityVal">100%</span>
+                  </div>
+                </div>
+
+                <div class="control-row">
+                  <label for="propGlossiness" data-i18n="glossinessLabel">براق بودن</label>
+                  <div class="range-wrap">
+                    <input type="range" id="propGlossiness" min="0" max="1" step="0.01" value="0.65" />
+                    <span class="num-val" id="propGlossinessVal">65%</span>
+                  </div>
+                </div>
+
+                <div class="control-row">
+                  <label for="propMetalness" data-i18n="metalnessLabel">فلزی بودن</label>
+                  <div class="range-wrap">
+                    <input type="range" id="propMetalness" min="0" max="1" step="0.01" value="0.2" />
+                    <span class="num-val" id="propMetalnessVal">20%</span>
+                  </div>
+                </div>
+
+                <label class="checkbox-row">
+                  <input type="checkbox" id="propWireframe" />
+                  <span data-i18n="wireframeMode">حالت سیمی (Wireframe)</span>
+                </label>
+              </section>
+
+              <!-- Light Specific Settings (shown when a custom light is selected) -->
+              <section class="tool-section hidden" id="lightSection">
+                <h3 class="section-label" data-i18n="lightProperties">تنظیمات نور</h3>
+                <div class="control-row">
+                  <label for="lightColor" data-i18n="lightColor">رنگ نور</label>
+                  <input type="color" id="lightColor" class="color-input" />
+                </div>
+                <div class="control-row">
+                  <label for="lightIntensity" data-i18n="lightIntensity">شدت نور</label>
+                  <div class="range-wrap">
+                    <input type="range" id="lightIntensity" min="0" max="10" step="0.1" value="2" />
+                    <span class="num-val" id="lightIntensityVal">2.0</span>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <!-- My Projects View ("پروژه‌های من") -->
+      <section id="projectsView" class="projects-page hidden" aria-label="My Projects">
+        <div class="projects-container">
+          <div class="projects-header">
+            <div>
+              <h1 class="projects-title" data-i18n="myProjectsTitle">پروژه‌های من</h1>
+              <p class="projects-subtitle" data-i18n="myProjectsSubtitle">تمامی طراحی‌های سه‌بعدی شما به‌صورت دائمی در حافظه IndexedDB مرورگر نگهداری می‌شوند.</p>
+            </div>
+            <div class="projects-header-actions">
+              <button type="button" class="secondary-btn" id="btnBackToStudio" data-i18n="backToStudio">بازگشت به استودیو</button>
+              <button type="button" class="primary-btn" id="btnCreateProjectFromList" data-i18n="createNewProject">+ پروژه جدید</button>
+            </div>
+          </div>
+
+          <div id="projectsGrid" class="projects-grid"></div>
+
+          <div id="projectsEmpty" class="projects-empty hidden">
+            <p data-i18n="noProjectsSaved">هنوز هیچ پروژه‌ای ذخیره نشده است. یک پروژه جدید بسازید یا طراحی فعلی را ذخیره کنید.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Hidden File Input for 3D Model Import -->
+    <input type="file" id="importFileInput" accept=".glb,.gltf,.obj" class="hidden" />
+
+    <!-- Modal: Save Project As / New Project -->
+    <div id="projectModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <h3 class="modal-title" id="projectModalTitle" data-i18n="saveProjectTitle">ذخیره پروژه</h3>
+        <label class="field-label" for="modalProjectNameInput" data-i18n="projectNameLabel">نام پروژه</label>
+        <input type="text" id="modalProjectNameInput" class="text-input modal-input" />
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="projectModalCancel" data-i18n="cancel">انصراف</button>
+          <button type="button" class="primary-btn" id="projectModalConfirm" data-i18n="confirm">تایید</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Delete Confirmation -->
+    <div id="deleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <h3 class="modal-title" data-i18n="confirmDeleteTitle">حذف پروژه</h3>
+        <p class="modal-desc" id="deleteModalText"></p>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="deleteModalCancel" data-i18n="cancel">انصراف</button>
+          <button type="button" class="danger-solid-btn" id="deleteModalConfirm" data-i18n="deleteConfirmBtn">بله، حذف شود</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Export Options -->
+    <div id="exportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <h3 class="modal-title" data-i18n="exportTitle">خروجی گرفتن از مدل سه‌بعدی</h3>
+        <p class="modal-desc" data-i18n="exportDesc">فرمت موردنظر خود را برای دانلود مدل یا تصویر محیط طراحی انتخاب کنید.</p>
+        <div class="export-options-grid">
+          <button type="button" class="export-tile" data-export="glb">
+            <strong>GLB</strong>
+            <span data-i18n="exportGlbDesc">مدل باینری استاندارد وب</span>
+          </button>
+          <button type="button" class="export-tile" data-export="gltf">
+            <strong>GLTF</strong>
+            <span data-i18n="exportGltfDesc">ساختار متنی JSON سه‌بعدی</span>
+          </button>
+          <button type="button" class="export-tile" data-export="obj">
+            <strong>OBJ</strong>
+            <span data-i18n="exportObjDesc">فرمت استاندارد نرم‌افزارهای 3D</span>
+          </button>
+          <button type="button" class="export-tile" data-export="png">
+            <strong>PNG</strong>
+            <span data-i18n="exportPngDesc">ذخیره تصویر باکیفیت از صحنه</span>
+          </button>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="exportModalClose" data-i18n="close">بستن</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
